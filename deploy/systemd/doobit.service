@@ -1,0 +1,23 @@
+[Unit]
+Description=Doobit server (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=doobit
+Group=doobit
+WorkingDirectory=/opt/doobit
+Environment=PYTHONDONTWRITEBYTECODE=1
+# One worker + threads = one shared cache, so one Squiggle fetch serves every device.
+ExecStart=/opt/doobit/.venv/bin/gunicorn -w 1 --threads 4  -b 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+# Hardening: the app only reads its own code and talks to the network.
+# If the service will not start, comment these four out first to see whether they are the cause.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{# One step of the walkthrough: a number, a heading, and whatever the caller puts inside. #}
+{% macro step(number, title) %}
+<section class="card step" id="step-{{ number }}">
+  <h2><span class="step-number" aria-hidden="true">{{ number }}</span>{{ title }}</h2>
+  {{ caller() }}
+</section>
+{% endmacro %}
+
+{% block head %}
+  {# ESP Web Tools: the <esp-web-install-button> element. Served from this site, never a CDN. #}
+  <script type="module" src="{{ url_for('static', filename='vendor/esp-web-tools/install-button.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <h1>Install Doobit firmware</h1>
+  <p class="lead">One firmware for every Doobit: sports, shared canvases and everything on the website. Click one button
+  and it installs straight from this page in approximately two minutes or less. There is nothing to download onto your computer by design :)</p>
+</section>
+
+<p class="notice notice-warn browser-warning" role="alert">
+  <strong>This page can't install firmware in this browser.</strong>
+  Open it in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on a Windows, Mac, Linux or Chromebook
+  computer. Phones, tablets, Firefox and Safari can't talk to the Doobit over USB.
+</p>
+
+{% call step(1, "Get ready") %}
+<ul class="checklist">
+  <li>A <strong>computer</strong> with Chrome or Edge (this page is open in it now).</li>
+  <li>Your <strong>Doobit</strong> and a <strong>USB cable that carries data</strong>. Some cables only charge: if the next step
+      can't find your Doobit, try a different cable first.</li>
+  <li>Plug the Doobit <strong>straight into the computer</strong> (not through a hub or a monitor).</li>
+  <li>Your <strong>home Wi-Fi name and password</strong>. The Doobit only works on a <strong>2.4&nbsp;GHz</strong> network;
+      most routers offer one alongside the 5&nbsp;GHz one.</li>
+</ul>
+{% endcall %}
+
+{% call step(2, "Install the firmware") %}
+{% if firmware %}
+  <p>Installing replaces whatever is on your Doobit now. You choose what it shows (a sport or a canvas) afterwards, on the
+  Doobit website.</p>
+
+  <div class="sports">
+  {% for fw in firmware %}
+    <article class="sport" id="sport-{{ fw.id }}">
+      <h3>{{ fw.label }}</h3>
+      <p class="muted">{{ fw.description }}</p>
+      <esp-web-install-button manifest="{{ url_for('manifest', fw_id=fw.id) }}">
+        <button slot="activate" type="button" class="btn">Install {{ fw.label }} on my Doobit</button>
+        <span slot="unsupported" class="muted">Needs Chrome or Edge on a computer.</span>
+        <span slot="not-allowed" class="muted">This page must be opened over https.</span>
+      </esp-web-install-button>
+      <p class="fine">Version {{ fw.version }} &middot; {{ fw.released }}</p>
+    </article>
+  {% endfor %}
+  </div>
+
+  <div class="what-to-expect">
+    <h3>What will happen</h3>
+    <ol>
+      <li>Click the button. Your browser shows a small window listing USB devices.</li>
+      <li>Choose your Doobit and press <strong>Connect</strong>. It usually appears as
+          <em>"USB JTAG/serial debug unit"</em>, <em>"USB Serial Device"</em> or <em>"ESP32-S3"</em>.
+          If several are listed, unplug the Doobit, look at the list, plug it back in, and pick the new one.</li>
+      <li>Choose <strong>Install</strong> and confirm. A progress bar runs for about a minute.
+          <strong>Don't unplug the Doobit or close this tab until it says it's finished.</strong></li>
+    </ol>
+  </div>
+{% else %}
+  <p class="notice notice-warn"><strong>No firmware is available right now.</strong> Please check back soon.</p>
+{% endif %}
+{% endcall %}
+
+{% call step(3, "Connect it to your Wi-Fi") %}
+<p>The installer wipes the Doobit's old settings, so it asks for Wi-Fi once. Every Doobit has its own setup password,
+and it shows it to you <strong>on its lights</strong>.</p>
+<ol>
+  <li>When the install finishes the Doobit shows its logo, then a <strong>blinking blue Wi-Fi symbol</strong>, then a grid of
+      <strong>8 coloured blocks</strong> (4 across, 2 down; each block is 2 lights wide and 4 tall), the same layout as the sign-in code in step 4.</li>
+  <li>Hold the Doobit <strong>the same way up as its logo</strong> and read the blocks <strong>left to right, top to bottom</strong>.
+      Write one letter per block to get an 8-letter password:
+      <ul class="legend" aria-label="Colour letters">
+        <li><span class="sw sw-r"></span>R red</li><li><span class="sw sw-g"></span>G green</li><li><span class="sw sw-b"></span>B blue</li>
+        <li><span class="sw sw-y"></span>Y yellow</li><li><span class="sw sw-c"></span>C cyan</li><li><span class="sw sw-p"></span>P pink</li>
+      </ul></li>
+  <li>On your <strong>phone or laptop</strong>, open Wi-Fi settings and join the network that starts with
+      <code>{{ config.SETUP_AP_NAME }}-</code> (for example <code>{{ config.SETUP_AP_NAME }}-A1B2</code>). Use the 8 capital letters as the password.</li>
+  <li>A setup page opens by itself. If it doesn't, open a browser and go to <code>192.168.4.1</code>.</li>
+  <li>Choose your <strong>home Wi-Fi</strong> from the list, type its password, and press <strong>Save</strong>.
+      <br><em>University or work Wi-Fi (like eduroam)?</em> Pick the network in the list, leave the password blank, then scroll down to
+      <strong>University / work Wi-Fi</strong>, type the network name again, your username and your password, and press <strong>Save</strong>.
+      Only use a login you are happy to store on the Doobit itself.</li>
+  <li>The Doobit blinks a <strong>green Wi-Fi symbol</strong>. It is now online.</li>
+</ol>
+<p class="fine">The colour code stays the same until you factory-reset the Doobit. The setup network switches off after 3 minutes
+with no one connected and starts again by itself: just rejoin it.</p>
+{% endcall %}
+
+{% call step(4, "Sign in and choose what it shows") %}
+<p>There are no accounts and no passwords: your Doobit is your login.</p>
+<ol>
+  <li>Your board should now be showing a white and purple sign-in logo, open the <a href="{{ config.APP_URL }}">Doobit designer</a>.</li>
+  <li><strong>Hold the BOOT button</strong> on your Doobit for about <strong>3 seconds</strong>, then let go. The Doobit shows
+      <strong>8 coloured blocks</strong> (4 across, 2 down).</li>
+  <li>In the designer, tap the <strong>same colours in the same order</strong>. The code lasts about a minute: hold BOOT again for a fresh one.</li>
+  <li>Pick a sport under <strong>Sports</strong>, or paint a design and press <strong>Push to boards</strong>. A second Doobit can be
+      added later from the <strong>Account</strong> menu.</li>
+</ol>
+<p class="fine">Don't hold BOOT while plugging the Doobit in: that puts the chip into its own install mode. To start completely
+fresh, hold BOOT for 10 seconds while it is running; the screen turns solid red, then let go.</p>
+{% endcall %}
+
+<section class="card" id="help">
+  <h2>Something not working?</h2>
+
+  <details>
+    <summary>My Doobit isn't in the list</summary>
+    <ul>
+      <li>Try a <strong>different USB cable</strong>. Cables that only charge are the most common cause.</li>
+      <li>Try a different USB port, directly on the computer.</li>
+      <li>Close anything else that might be using the Doobit (the Arduino IDE, another browser tab on this page).</li>
+      <li>Put the board into install mode: <strong>unplug it, hold the BOOT button, plug it back in while holding, then let go</strong>.
+          Click the install button again.</li>
+      <li>On Linux, your user may need to be in the <code>dialout</code> group.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>The install failed or got stuck</summary>
+    <ul>
+      <li>Unplug the Doobit, plug it back in, reload this page, and try again. This is safe to repeat as many times as needed.</li>
+      <li>If it keeps failing at the same point, use install mode (hold BOOT while plugging in, as above).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>The screen stays dark or shows the same symbol after installing</summary>
+    <ul>
+      <li>A blinking <strong>blue</strong> Wi-Fi symbol, or the grid of coloured blocks, means it is waiting for you: do step 3.</li>
+      <li>The Doobit logo with a running light is normal while it connects to Wi-Fi. A <strong>blank</strong> screen can also mean
+          the Doobit is switched off or asleep in its settings on the designer.</li>
+      <li>Nothing at all? Unplug it, wait five seconds, and plug it back in.</li>
+      <li>If the setup network <code>{{ config.SETUP_AP_NAME }}-XXXX</code> never appears, make sure you are close to the Doobit.</li>
+      <li>If the password is refused, re-read the colours: yellow and red can look alike through the diffuser, and a dim
+          room helps. The letters only use R, G, B, Y, C and P.</li>
+      <li>If you pick a Wi-Fi network and it keeps coming back to the blue symbol, double-check its password, and check
+          the network is 2.4&nbsp;GHz.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>The sign-in code didn't work</summary>
+    <ul>
+      <li>The Doobit must be online first (green Wi-Fi symbol in step 3).</li>
+      <li>Hold BOOT for about 3 seconds, no longer than 6, then let go. Quick taps do nothing on purpose.</li>
+      <li>Codes last about a minute. After several wrong tries the website asks you to wait a few minutes.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>I'm using a phone or tablet</summary>
+    <p>Phones and tablets can't install firmware. Open this page on a computer with Chrome or Edge.
+    You can still do steps 3 and 4 (Wi-Fi setup and sign-in) from your phone afterwards.</p>
+  </details>
+
+  {% if firmware %}
+  <details>
+    <summary>For the curious: what exactly gets installed?</summary>
+    <p>The button writes one firmware file to your Doobit. If you want to be sure the file you get is the one we
+    published, compare its SHA-256 fingerprint:</p>
+    <table class="fingerprints">
+      <thead><tr><th>Firmware</th><th>Version</th><th>File</th><th>SHA-256</th></tr></thead>
+      <tbody>
+      {% for fw in firmware %}
+        <tr>
+          <td>{{ fw.label }}</td>
+          <td>{{ fw.version }}</td>
+          <td><a href="{{ url_for('firmware_file', name=fw.file) }}" download>{{ fw.file }}</a> ({{ '%.1f' % (fw.size / 1048576) }}&nbsp;MB)</td>
+          <td><code class="hash">{{ fw.sha256 }}</code></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

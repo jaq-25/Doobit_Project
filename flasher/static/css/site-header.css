@@ -1,0 +1,44 @@
+/* One header, one height (64px), on every page. */
+.dbh { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: nowrap; align-items: center; gap: 40px;
+       box-sizing: border-box; width: 100%; height: 64px; margin: 0; padding: 0 23px 0 28px; background: #4b4279;
+       border: 0; border-bottom: 3px solid #8c00ff; box-shadow: 0 4px 18px rgba(0,0,0,.3);
+       font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.2; text-align: left; }
+.dbh[hidden], .dbh-hidden { display: none !important; }
+.dbh a { text-decoration: none; white-space: nowrap; }
+.dbh .dbh-brand { color: #fff; font-size: 22px; font-weight: 800; letter-spacing: .15em; }
+.dbh .dbh-nav { display: flex; gap: 40px; min-width: 0; margin: 0; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
+.dbh .dbh-link { display: flex; align-items: center; gap: 9px; color: #e9e6f5; font-size: 14px; font-weight: 700;
+                 letter-spacing: .07em; }
+.dbh .dbh-link:hover { color: #fff; }
+.dbh svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dbh .dbh-icon { width: 18px; height: 18px; }
+.dbh .dbh-chev { width: 15px; height: 15px; }
+.dbh .dbh-pixel { width: 24px; height: 24px; stroke: none; }
+.dbh-ico { width: 24px !important; height: 24px !important; flex: none; vertical-align: middle; }
+.dbh-ico, .dbh-ico * { stroke: none !important; }
+.dbh-ico .px-p { fill: #8c00ff !important; }
+.dbh-ico .px-w { fill: #fff !important; }
+.dbh-old { display: none !important; }
+.dbh-plain::before { display: none !important; }
+.dbh .px-p { fill: #8c00ff; }
+.dbh .px-w { fill: #fff; }
+.dbh .dbh-pill { margin-left: auto; padding: 9px 15px; border-radius: 10px; background: #625a8a; color: #fff;
+                 font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+.dbh .dbh-in, .dbh.signed-in .dbh-out { display: none; }
+.dbh.signed-in .dbh-in { display: flex; }
+.dbh a:focus-visible { outline: 3px solid #fff; outline-offset: -1px; }
+@media (min-width: 62rem) {
+  .dbh-app { box-sizing: border-box !important; height: 64px !important; min-height: 64px !important;
+             max-height: 64px !important; padding-top: 0 !important; padding-bottom: 0 !important;
+             align-items: center !important; }
+  .dbh-app.dbh-flex { display: flex; justify-content: space-between; }
+}
+@media (max-width: 62rem) {
+  .dbh { gap: 18px; padding-inline: 14px; }
+  .dbh .dbh-brand { font-size: 19px; }
+  .dbh .dbh-nav { gap: 18px; }
+  .dbh .dbh-link { gap: 6px; font-size: 13px; }
+  .dbh .dbh-chev { display: none; }
+  .dbh.signed-in .dbh-pill { display: none; }
+}
+.home-link { color: inherit; text-decoration: none; }

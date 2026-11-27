@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doobit Designer</title>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+  <link rel="icon" href="/home/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/home/applink.css">
+  <link rel="stylesheet" href="/home/site-header.css">
+  <script src="/home/site-header.js" data-page="app" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><a class="home-link" href="/">DOOBIT</a></div>
+  <nav class="menus" id="userNav" aria-label="Main" hidden>
+    <div class="menu">
+      <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="canvasMenu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+        CANVASES
+        <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+      </button>
+      <div class="menu-panel" id="canvasMenu" role="menu"></div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sportsMenu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+        SPORTS
+        <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+      </button>
+      <div class="menu-panel" id="sportsMenu" role="menu"></div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+        ACCOUNT
+        <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+      </button>
+      <div class="menu-panel right" id="accountMenu" role="menu"></div>
+    </div>
+  </nav>
+  <a class="nav-link" id="flashLink" href="//flash.thedoobitproject.com/">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+    FLASH
+  </a>
+  <div id="onlineIndicator" class="none" hidden data-tip="Doobits polling your canvas right now">
+    <span class="green-dot"></span>
+    <span id="onlineCount">0</span> Doobits Online
+  </div>
+</header>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<!-- ============ SIGN IN ============ -->
+<main class="signin" id="signinView" hidden>
+  <div class="controls-panel signin-panel">
+    <h2 class="title">DOOBIT DESIGNER</h2>
+    <p class="hint">Hold the BOOT button on your board for about 3 seconds, then let go. The board shows
+      8 coloured blocks (4 across, 2 down). Tap the same colours here, in the same order.</p>
+    <div class="code-slots" id="codeSlots" aria-label="Code entered so far"></div>
+    <div class="code-pad" id="codePad"></div>
+    <div class="row">
+      <button class="btn-block clear-btn" id="codeBack" type="button">BACK</button>
+      <button class="btn-block clear-btn" id="codeClear" type="button">CLEAR</button>
+      <button class="btn-block clear-btn" id="codeCancel" type="button" hidden>CANCEL</button>
+    </div>
+    <div class="message-slot" id="signinMsg">ENTER YOUR CODE</div>
+  </div>
+</main>
+
+<!-- ============ DESIGNER ============ -->
+<main class="painter-viewport" id="designerView" hidden>
+  <div class="controls-panel" id="controlsPanel">
+    <h2 class="title" id="panelTitle">DOOBIT DESIGNER</h2>
+
+    <div class="paint-tools" id="paintTools">
+      <div class="tool-group">
+        <span class="tool-label">Active Colour</span>
+        <div class="color-row">
+          <div class="picker-wrapper" id="pickerContainer">
+            <input type="color" id="brushColor" value="#8c00ff" aria-label="Brush colour">
+          </div>
+          <button id="eraserTool" class="eraser-btn" type="button" aria-pressed="false">ERASER</button>
+        </div>
+        <div id="statusSlot" class="message-slot" role="status">READY TO PAINT</div>
+      </div>
+      <div class="actions">
+        <button class="btn-block push-btn" id="pushBtn" type="button">PUSH TO BOARDS</button>
+        <div class="btn-pair">
+          <button class="btn-block save-btn" id="saveBtn" type="button">SAVE TO LIBRARY</button>
+          <button class="btn-block clear-btn" id="wipeBtn" type="button">WIPE CANVAS</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lower-group" id="lowerGroup">
+      <button class="dock-btn teams-btn" id="teamsBtn" type="button" hidden>SHOW ALL TEAMS</button>
+      <label class="tool-label" for="brightnessSlider">Matrix Brightness: <span id="brightVal">15</span></label>
+      <input type="range" id="brightnessSlider" min="1" max="45" value="15">
+      <button class="sleep-status-bar" id="sleepBar" type="button" aria-haspopup="dialog">
+        <span class="moon-icon">&#127769;</span>
+        <span>Auto-Sleep: <span id="sleepText">10:45 PM - 7:45 AM</span></span>
+        <svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="matrix-display">
+    <div class="grid-container" id="grid" role="grid" aria-label="8 by 8 pixel canvas"></div>
+    <p class="draw-hint" id="drawHint" hidden></p>
+  </div>
+</main>
+
+<div class="library-bar" id="libraryBar" hidden></div>
+
+<!-- ============ SHARE DIALOG ============ -->
+<dialog id="shareDialog">
+  <form method="dialog" class="dlg-head">
+    <h2 class="title small">SHARE CANVAS</h2>
+    <button class="dock-btn" value="close">Close</button>
+  </form>
+  <div class="tool-group">
+    <span class="tool-label">New invite link</span>
+    <div class="row wrap">
+      <label class="dock-field stack"><span>Role</span>
+        <select id="inviteRole"><option value="viewer">Viewer</option><option value="editor">Editor</option></select></label>
+      <label class="dock-field stack"><span>Expires</span>
+        <select id="inviteTtl"><option value="3600">1 hour</option><option value="86400" selected>1 day</option>
+          <option value="604800">7 days</option><option value="2592000">30 days</option><option value="forever">Forever</option></select></label>
+      <label class="dock-field stack"><span>Uses</span>
+        <input type="number" id="inviteUses" min="1" max="50" value="1"></label>
+    </div>
+    <button class="btn-block save-btn" id="inviteCreate" type="button">CREATE LINK</button>
+    <div class="linkbox" id="linkBox" hidden>
+      <input type="text" id="linkText" readonly aria-label="Invite link">
+      <button class="dock-btn" id="linkCopy" type="button">Copy</button>
+    </div>
+    <p class="hint">The link is shown once. Anyone holding it can join until it expires, runs out, or you revoke it.</p>
+  </div>
+  <div class="tool-group"><span class="tool-label">Live links</span><ul class="list" id="inviteList"></ul></div>
+  <div class="tool-group flush"><span class="tool-label">People</span><ul class="list" id="memberList"></ul></div>
+</dialog>
+
+<!-- ============ TEAMS DIALOG ============ -->
+<dialog id="teamsDialog" class="wide">
+  <form method="dialog" class="dlg-head">
+    <h2 class="title small" id="teamsTitle">TEAMS</h2>
+    <button class="dock-btn" value="close">Close</button>
+  </form>
+  <p class="hint" id="teamsMsg" hidden></p>
+  <div class="team-grid" id="teamGrid"></div>
+</dialog>
+
+<!-- ============ SLEEP DIALOG ============ -->
+<dialog id="sleepDialog">
+  <form method="dialog" class="dlg-head">
+    <h2 class="title small">SLEEP &amp; POWER</h2>
+    <button class="dock-btn" value="close">Close</button>
+  </form>
+  <div class="tool-group">
+    <label class="check"><input type="checkbox" id="powerOn"> Doobit is on</label>
+    <p class="hint">Switch it off and the board stays dark until you switch it back on.</p>
+  </div>
+  <div class="tool-group flush">
+    <span class="tool-label">Sleep schedule</span>
+    <label class="check"><input type="radio" name="sleepMode" value="off" id="sleepModeOff"> No sleep (always on)</label>
+    <label class="check"><input type="radio" name="sleepMode" value="on" id="sleepModeOn"> Sleep on a schedule</label>
+    <div class="row wrap">
+      <label class="dock-field stack"><span>Sleep at</span><input type="time" id="sleepStart" value="22:45"></label>
+      <label class="dock-field stack"><span>Wake at</span><input type="time" id="sleepEnd" value="07:45"></label>
+    </div>
+    <p class="hint">Times use this browser's timezone.</p>
+    <button class="btn-block save-btn" id="sleepSave" type="button">SAVE</button>
+  </div>
+</dialog>
+
+</body>
+</html>

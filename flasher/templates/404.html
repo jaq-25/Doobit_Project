@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Page not found - Doobit{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>That page doesn't exist</h1>
+  <p>The link may be old. <a href="{{ url_for('index') }}">Go to the Doobit installer</a>.</p>
+</section>
+{% endblock %}

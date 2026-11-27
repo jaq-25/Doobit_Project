@@ -1,0 +1,11 @@
+/* Wide screens: picture and title stay put on the right, the cards scroll past on the left. */
+@media (min-width: 62rem) {
+  main { width: 100%; }
+  main > .hero { position: fixed; top: 64px; right: 0; bottom: 0; width: 50%; min-height: 0; padding: 2rem 3vw;
+                 overflow-y: auto; justify-content: safe center; }
+  main > .card, main > footer { width: min(50% - 4rem, 40rem); margin-left: max(2rem, 25% - 20rem); margin-right: 0; }
+  main > .card { margin-bottom: 38vh; }
+  main > .card:nth-of-type(1) { margin-top: 18vh; }
+  main > footer { padding-bottom: 14vh; }
+  .matrix img { width: min(28vw, 20rem, 40vh); }
+}

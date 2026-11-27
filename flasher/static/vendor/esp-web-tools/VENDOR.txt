@@ -1,0 +1,6 @@
+esp-web-tools 10.4.0 (Apache-2.0, see LICENSE) - unmodified dist/web/*.js from the npm tarball
+  npm pack esp-web-tools@10.4.0
+  tarball sha256 : f18da75335d2f0dca044c4bb052848c0696e7b03cc23d61d8530dd6eba0a9008
+  npm integrity  : sha512-3pwkeFFm5Fj7UQo8SJNYK5RXrtNCpq6X9QoI6bMT4GBZWgrJqjn0YvM9ihG74BtMoSFYXfmDtkehuxe50PTMPQ==
+Served from this site (never from a CDN) so a third party cannot change the code that writes to a user's board.
+To upgrade: repeat the steps above in a scratch folder, replace the *.js files, update this note, rerun tools/check_site.py.

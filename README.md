@@ -1,16 +1,17 @@
-TECHNICAL DETAILS / REQUIREMENTS:
-Hardware: 
-  Physical Unit - https://www.waveshare.com/product/arduino/boards-kits/esp32-s3/esp32-s3-matrix.htm
-  Esp32 V2.0.11 (by espressif systems) *Introduced by the Arduino Boards Manager
-  
-Dependancies:
-  Adafruit BusIO V1.17.4
-  Adafruit GFX Library V1.12.6
-  Adafruit NeoMatrix V1.3.3
-  Adafruit NeoPixel V1.15.5
-  ArduinoJson V7.4.3
-  FastLED V3.10.3
-  *All of which can be intruduced easily through the Arduino IDE Library Manager
+# Doobit
 
-NOTE:
-This project is not currently designed to have a public interface to interact with the doobits yet, this is what I want to eventually introduce.
+The Doobit Project is a little hobby project / open standard for people to communicate / stay up to date using little IOT devices. They're little Waveshare boards which communicate with the people you link them to, or to simply track a sport!
+
+## Layout
+| Folder | What it is |
+|---|---|
+| `server/` | score and canvas server (Flask), website and landing page |
+| `flasher/` | browser firmware installer site |
+| `firmware/` | Arduino source for the Waveshare ESP32-S3-Matrix |
+| `deploy/` | Raspberry Pi service files, tunnel example and deploy scripts |
+
+## Build your own
+See led.thedoobitproject.com for steps to get your own doobit up and running!
+
+## Licence
+See `LICENSE`. Third-party code keeps its own licence. Team names and logos belong to their owners.

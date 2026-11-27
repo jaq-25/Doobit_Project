@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "chip": "ESP32-S3",
+  "firmware": [
+    {
+      "id": "v2",
+      "label": "Doobit V2",
+      "description": "The standard Doobit firmware: sports, shared canvases and everything on the website",
+      "version": "2.1.0",
+      "file": "doobit-v2-2.1.0.bin",
+      "sha256": "e1d12cb96a88a8828bc94f02f7354bad5a755ec117910d64bb49c2face5047dc",
+      "size": 1147824,
+      "released": "2026-11-09"
+    }
+  ]
+}
