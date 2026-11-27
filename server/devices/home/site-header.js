@@ -66,9 +66,12 @@
   }
 
   function dressBar() {
+    var seen = {};
     textNodes(bar).forEach(function (t) {
       var word = t.nodeValue.replace(/[^A-Za-z ]/g, "").trim().toUpperCase();
       if (!Object.prototype.hasOwnProperty.call(LABELS, word)) { return; }
+      if (seen[LABELS[word]]) { return; }
+      seen[LABELS[word]] = true;
       // Find the control holding this label, and the old drawing that sits before the words.
       var box = t.parentElement;
       function before() {
